@@ -1,8 +1,8 @@
 #define MyAppName "Secondary Monitor Stutter Fix"
-#define MyAppVersion "1.0.2"
+#define MyAppVersion "1.0.3"
 #define MyAppPublisher "SecondaryMonitorStutterFix"
 #define MyAppExeName "SecondaryMonitorStutterFix.exe"
-#define MySourceDir "..\artifacts\portable-v1.0.2"
+#define MySourceDir "..\artifacts\portable-v1.0.3"
 
 [Setup]
 AppId={{DE15DB61-5810-4ABC-A428-5EB7716DA18F}

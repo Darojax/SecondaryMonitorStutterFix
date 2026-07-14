@@ -10,7 +10,7 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <AssemblyName>SecondaryMonitorStutterFix</AssemblyName>
     <RootNamespace>SecondaryMonitorStutterFix</RootNamespace>
-    <Version>1.0.2</Version>
+    <Version>1.0.3</Version>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="tools\**\*.cs" />

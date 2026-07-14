@@ -3,6 +3,7 @@ namespace SecondaryMonitorStutterFix;
 internal static class Program
 {
     private const string MutexName = @"Local\SecondaryMonitorStutterFix-7D4D37BB";
+    private const string ActivationEventName = @"Local\SecondaryMonitorStutterFix-Activate-7D4D37BB";
 
     [STAThread]
     private static int Main(string[] args)
@@ -23,19 +24,42 @@ internal static class Program
             return RunStartupSelfTest();
         }
 
+        using var activationEvent = new EventWaitHandle(
+            initialState: false,
+            EventResetMode.AutoReset,
+            ActivationEventName);
         using var instanceMutex = new Mutex(initiallyOwned: true, MutexName, out var isFirstInstance);
         if (!isFirstInstance)
         {
-            MessageBox.Show(
-                "Secondary Monitor Stutter Fix is already running.",
-                "Already running",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-            return 1;
+            activationEvent.Set();
+            return 0;
         }
 
         var startHidden = args.Contains("--background", StringComparer.OrdinalIgnoreCase);
-        Application.Run(new MainForm(startHidden));
+        using var mainForm = new MainForm(startHidden);
+        _ = mainForm.Handle;
+        var activationRegistration = ThreadPool.RegisterWaitForSingleObject(
+            activationEvent,
+            (_, timedOut) =>
+            {
+                if (!timedOut)
+                {
+                    mainForm.RequestShowSettings();
+                }
+            },
+            null,
+            Timeout.Infinite,
+            executeOnlyOnce: false);
+
+        try
+        {
+            Application.Run(mainForm);
+        }
+        finally
+        {
+            _ = activationRegistration.Unregister(null);
+        }
+
         GC.KeepAlive(instanceMutex);
         return 0;
     }

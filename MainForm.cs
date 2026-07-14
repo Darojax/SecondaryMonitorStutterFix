@@ -34,6 +34,7 @@ internal sealed class MainForm : Form
     private bool _updatingInterface;
     private bool _exitRequested;
     private bool _shownOnce;
+    private volatile bool _externalActivationRequested;
     private long _lastRenderTimestamp;
     private long _lastHealthFrameCount = -1;
     private double _intervalTotalMs;
@@ -85,7 +86,13 @@ internal sealed class MainForm : Form
         _shownOnce = true;
         if (_startHidden)
         {
-            BeginInvoke(HideSettingsWindow);
+            BeginInvoke(() =>
+            {
+                if (!_externalActivationRequested)
+                {
+                    HideSettingsWindow();
+                }
+            });
         }
     }
 
@@ -726,7 +733,34 @@ internal sealed class MainForm : Form
         ShowInTaskbar = true;
         Show();
         WindowState = FormWindowState.Normal;
+        BringToFront();
         Activate();
+    }
+
+    internal void RequestShowSettings()
+    {
+        _externalActivationRequested = true;
+
+        if (IsDisposed || Disposing || !IsHandleCreated)
+        {
+            return;
+        }
+
+        try
+        {
+            BeginInvoke(() =>
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    AppLog.Write("Existing instance activated by a second launch.");
+                    ShowSettingsWindow();
+                }
+            });
+        }
+        catch (InvalidOperationException)
+        {
+            // The form is shutting down and can no longer accept marshalled calls.
+        }
     }
 
     private void HideSettingsWindow()

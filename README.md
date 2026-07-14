@@ -1,6 +1,6 @@
 # Secondary Monitor Stutter Fix
 
-Current release: **1.0.2**
+Current release: **1.0.3**
 
 Secondary Monitor Stutter Fix is a small Windows tray application for a specific Desktop Window Manager problem: video or desktop motion on a secondary monitor can look visibly uneven even though the player is presenting frames at the correct rate. In the system for which this was developed, the affected 59.95 Hz display became smooth when made primary, and this workaround restores most or all of that smoothness while it remains secondary.
 
@@ -22,7 +22,7 @@ The cadence is a scheduling request, not a claim about physical scan-out. Window
 
 The core workaround concept came from the MIT-licensed [Arccalc/Dwmfix](https://github.com/Arccalc/Dwmfix) project. That project demonstrated that a nearly transparent animated window on a secondary display can prevent the problematic DWM behavior.
 
-This application is an independent C#/.NET implementation built around that mechanism. It adds multi-monitor selection, persistent hardware-based display identities, tray operation, automatic recovery, launch-at-login support, diagnostics, and a conventional per-user installer. It does not include the upstream updater or unrelated functionality.
+DWMfix already supports running the workaround on multiple monitors. This application independently reimplements the mechanism in C#/.NET and extends its monitor handling with persistent hardware-based display identities, reconnection support, and automatic recovery. It also provides selectable rendering modes and cadences, tray operation, launch-at-login support, diagnostics, and a conventional per-user installer. It does not include the upstream updater or unrelated functionality.
 
 The upstream copyright and MIT license are reproduced in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
@@ -31,7 +31,7 @@ The upstream copyright and MIT license are reproduced in [THIRD-PARTY-NOTICES.md
 The distributable files are under [`release`](release):
 
 1. Exit any older Secondary Monitor Stutter Fix instance from its tray menu.
-2. Run `SecondaryMonitorStutterFix-Setup-1.0.2.exe`.
+2. Run `SecondaryMonitorStutterFix-Setup-1.0.3.exe`.
 3. Select one or more target monitors.
 4. Leave **Standard**, **120 Hz**, and synchronized scheduling off unless testing indicates otherwise.
 5. Enable **Start automatically when I sign in** if desired.
@@ -77,6 +77,8 @@ dotnet run -c Release
 dotnet run -c Release -- --self-test
 ```
 
+Launching the application while it is already running reopens the existing settings window instead of starting another instance.
+
 The self-test discovers every connected display, verifies unique persistent identities, creates one surface on each monitor, renders ten frames, and cleans up.
 
 The installer is defined in `packaging\SecondaryMonitorStutterFix.iss` and is compiled with Inno Setup 6. The application icon source and deterministic icon builder are retained under `assets` and `tools\IconBuilder`.
@@ -84,5 +86,5 @@ The installer is defined in `packaging\SecondaryMonitorStutterFix.iss` and is co
 The distributable payload is published self-contained before compiling the installer:
 
 ```powershell
-dotnet publish -c Release -r win-x64 --self-contained true -o .\artifacts\portable-v1.0.2
+dotnet publish -c Release -r win-x64 --self-contained true -o .\artifacts\portable-v1.0.3
 ```
