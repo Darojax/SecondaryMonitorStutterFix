@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+artifacts/
+release/*.exe
+*.user
+*.suo
+.vs/
