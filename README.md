@@ -1,5 +1,7 @@
 # Secondary Monitor Stutter Fix
 
+![Showcase](SHOWCASE.png)
+
 Current release: **1.0.3**
 
 Secondary Monitor Stutter Fix is a small Windows tray application for a specific Desktop Window Manager problem: video or desktop motion on a secondary monitor can look visibly uneven even though the player is presenting frames at the correct rate. In the system for which this was developed, the affected 59.95 Hz display became smooth when made primary, and this workaround restores most or all of that smoothness while it remains secondary.
